@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pruebas · Agenda Planner</title>
+  <body style="font-family: system-ui; padding: 16px">
+    <h1 id="resumen">Ejecutando…</h1>
+    <ul id="lista"></ul>
+    <script type="module">
+      import { results } from './mini.js';
+      for (const name of ['overlap', 'midnight', 'copy', 'import', 'misc', 'temas']) {
+        try { await import(`./${name}.js`); }
+        catch (error) { results.push({ title: name, ok: false, error: error.message }); }
+      }
+      const failed = results.filter((r) => !r.ok).length;
+      document.getElementById('resumen').textContent = `${results.length - failed} correctas, ${failed} fallidas`;
+      for (const r of results) {
+        const li = document.createElement('li');
+        li.textContent = `${r.ok ? '✅' : '❌'} ${r.title}${r.ok ? '' : ` — ${r.error}`}`;
+        document.getElementById('lista').append(li);
+      }
+    </script>
+  </body>
+</html>

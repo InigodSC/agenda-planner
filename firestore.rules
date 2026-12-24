@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Sustituye CLAVE_LARGA por tu clave ÚNICAMENTE en la consola de Firebase.
+// No subas tu clave al repositorio. Sin sustituir, estas reglas deniegan todo.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /planners/{key}/{document=**} {
+      allow read, write: if key == 'CLAVE_LARGA' && key.size() >= 32;
+    }
+  }
+}
